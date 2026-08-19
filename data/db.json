@@ -1,0 +1,53 @@
+{
+  "artist": {
+    "name": "Kaustobh Bhattacharya",
+    "email": "kaustobh1920@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/kaustobh-bhattacharya-tech",
+    "bio": "Visionary fusing ancient relics with techno dystopia."
+  },
+  "relics": [
+    {
+      "id": "relic-1",
+      "title": "Relic Core #1",
+      "description": "Rune-veined reactor core, eternally glowing.",
+      "imageSecureUrl": "/uploads/relic_1.webp"
+    },
+    {
+      "id": "relic-2",
+      "title": "Relic Core #2",
+      "description": "Holo-glyph stele pulsing forbidden knowledge.",
+      "imageSecureUrl": "/uploads/relic_2.webp"
+    },
+    {
+      "id": "relic-3",
+      "title": "Relic Core #3",
+      "description": "Nano-forged obelisk defying decay.",
+      "imageSecureUrl": "/uploads/relic_3.webp"
+    },
+    {
+      "id": "relic-4",
+      "title": "Relic Core #4",
+      "description": "Quantum sarcophagus self-repairing.",
+      "imageSecureUrl": "/uploads/relic_4.webp"
+    },
+    {
+      "id": "relic-5",
+      "title": "Relic Core #5",
+      "description": "Oracle sphere binary prophecies.",
+      "imageSecureUrl": "/uploads/relic_5.webp"
+    },
+    {
+      "id": "relic-6",
+      "title": "Relic Core #6",
+      "description": "Idol matrix bridging eras.",
+      "imageSecureUrl": "/uploads/relic_6.webp"
+    },
+    {
+      "id": "relic-7",
+      "title": "Relic Core #7",
+      "description": "Rune reactor in neon night.",
+      "imageSecureUrl": "/uploads/relic_7.webp"
+    }
+  ],
+  "bookings": []
+}

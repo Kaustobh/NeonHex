@@ -1,0 +1,90 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Magenta Core 750",
+      "description": "Matte black shell with high-energy magenta panels.",
+      "base_price_paise": 349900
+    },
+    {
+      "id": 2,
+      "name": "Cyan Drift 600",
+      "description": "Cool-glow panel set with compact daily-carry volume.",
+      "base_price_paise": 319900
+    },
+    {
+      "id": 3,
+      "name": "Ultraviolet Forge 900",
+      "description": "Larger format for long sessions, travel, and night shifts.",
+      "base_price_paise": 379900
+    }
+  ],
+  "product_variants": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "glow_color": "Magenta",
+      "capacity_ml": 750,
+      "lid_type": "Flip lock",
+      "stock_count": 4,
+      "sku": "NHX-MAG-750-FL",
+      "price_modifier_paise": 0
+    },
+    {
+      "id": 2,
+      "product_id": 2,
+      "glow_color": "Cyan",
+      "capacity_ml": 600,
+      "lid_type": "Slide sip",
+      "stock_count": 15,
+      "sku": "NHX-CYN-600-SS",
+      "price_modifier_paise": 0
+    },
+    {
+      "id": 3,
+      "product_id": 3,
+      "glow_color": "Violet",
+      "capacity_ml": 900,
+      "lid_type": "Straw cap",
+      "stock_count": 2,
+      "sku": "NHX-VIO-900-SC",
+      "price_modifier_paise": 10000
+    }
+  ],
+  "custom_builds": [
+    {
+      "id": "9e0bf2cd58ffec86b2101fcdaccce3e2e7ad594ab3fa87f1d933b37fa624219e",
+      "shell_finish": "Stealth Black",
+      "glow_color": "Neon Magenta",
+      "monogram": "KB-01",
+      "has_strap": true,
+      "has_straw_lid": false,
+      "has_coaster": true,
+      "total_price_paise": "419700",
+      "created_at": "2026-05-24T19:59:20.719Z"
+    },
+    {
+      "id": "e8d377ca08772b550b6c47355bf6bbd227f25e8271f3a37c22cde1fed93903d5",
+      "shell_finish": "Graphite Smoke",
+      "glow_color": "Neon Cyan",
+      "monogram": "pikachu",
+      "has_strap": true,
+      "has_straw_lid": true,
+      "has_coaster": true,
+      "total_price_paise": "464500",
+      "created_at": "2026-05-24T21:21:16.246Z"
+    },
+    {
+      "id": "ccd1dbcea98f538004a0747923eabb8bb5759d246cbeb0fa82034a4faf2d245d",
+      "shell_finish": "Graphite Smoke",
+      "glow_color": "Neon Cyan",
+      "monogram": "",
+      "has_strap": false,
+      "has_straw_lid": false,
+      "has_coaster": false,
+      "total_price_paise": "349900",
+      "created_at": "2026-05-24T21:21:17.559Z"
+    }
+  ],
+  "cart_items": []
+}

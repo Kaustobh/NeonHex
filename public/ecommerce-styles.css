@@ -1,0 +1,136 @@
+/* =========================================================================
+   📺 CYBERPUNK ATMOSPHERE & VIEWPORT STYLES (NEONHEX)
+   ========================================================================= */
+
+/* Fixed background viewport for the performant video layer */
+.gravity-core-viewport {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2; /* Underneath the entire DOM tree */
+  overflow: hidden;
+  pointer-events: none; /* Passes mouse actions to commerce components */
+  background: var(--bg);
+}
+
+.gravity-core-viewport video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+  opacity: 0.65; /* Sophisticated contrast matching */
+}
+
+/* Atmospheric Dimmer Vignette overlay */
+.video-hud-vignette {
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(circle at center, rgba(11, 13, 18, 0.2) 0%, rgba(11, 13, 18, 0.88) 88%),
+    linear-gradient(180deg, rgba(11, 13, 18, 0.4) 0%, transparent 25%, var(--bg) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Make body fully transparent so fixed background is visible */
+body {
+  background: transparent !important;
+}
+
+/* Restructure sections to overlay on top of background video cleanly */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.section {
+  position: relative;
+  z-index: 2;
+}
+
+/* Translucent components utilizing alpha channels and premium glass blur filters */
+.card, 
+.panel, 
+details, 
+.benefit, 
+.cart-item, 
+.summary-line, 
+.order-card, 
+.help-card, 
+.review-card, 
+.filter-panel,
+.purchase-panel,
+.step,
+.option-button {
+  background: rgba(18, 22, 33, 0.72) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition) !important;
+}
+
+/* Active customization step overrides */
+.option-button.active {
+  border-color: rgba(57, 213, 255, 0.55) !important;
+  box-shadow: inset 0 0 0 1px rgba(57, 213, 255, 0.45), 0 0 15px rgba(57, 213, 255, 0.2) !important;
+  background: rgba(57, 213, 255, 0.12) !important;
+}
+
+.card:hover, .panel:hover, .step:hover {
+  border-color: rgba(255, 79, 216, 0.25) !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 79, 216, 0.05) !important;
+}
+
+/* Dynamic configurator live preview svg updates support */
+.mini-cup .hex, .tumbler .hex {
+  transition: background var(--transition), filter var(--transition), opacity var(--transition) !important;
+}
+
+/* Translucent Header, announcement, and footer overlays */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 13, 18, 0.68) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.announcement {
+  background: rgba(57, 213, 255, 0.08) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(57, 213, 255, 0.15) !important;
+}
+
+footer {
+  background: rgba(8, 10, 16, 0.82) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* =========================================================================
+   🛡️ MOTION SAFETY GUARDRAIL OVERRIDES
+   ========================================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Pause frame-tracking and execute simple static fallback video */
+  .gravity-core-viewport video {
+    opacity: 0.35 !important;
+    animation: none !important;
+    transform: none !important;
+    will-change: auto !important;
+  }
+  
+  * {
+    animation-delay: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

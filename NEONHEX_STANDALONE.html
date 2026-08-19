@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEONHEX - Standalone Premium Cyberpunk E-Commerce</title>
+  <meta name="description" content="Premium cyberpunk performance tumbler standalone interface." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Standalone Stylesheet -->
+  <style>
+    :root {
+      --text-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+      --text-base: clamp(1rem, 0.97rem + 0.22vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.6vw, 1.45rem);
+      --text-xl: clamp(1.5rem, 1.18rem + 1vw, 2.1rem);
+      
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --radius-xl: 1.5rem;
+      
+      --success: #4ee38a;
+      --warning: #ffb547;
+      --error: #ff5c7a;
+      --shadow-md: 0 10px 35px rgba(0,0,0,.35);
+      --shadow-lg: 0 24px 60px rgba(0,0,0,.42);
+      --font-display: 'Oxanium', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --transition: 300ms cubic-bezier(.16,1,.3,1);
+      --content: 1220px;
+    }
+
+    /* Color Palette Color Grading System */
+    [data-theme="dark"] {
+      --bg: #0b0d12;
+      --surface: #121621;
+      --surface-2: #171c28;
+      --surface-3: #1d2331;
+      --surface-4: #252d40;
+      --text: #f4f1ee;
+      --text-muted: #b7bfcd;
+      --text-faint: #8d96a8;
+      --divider: rgba(255, 255, 255, 0.10);
+      
+      /* High contrast cyber glows */
+      --magenta: #ff4fd8;
+      --cyan: #39d5ff;
+      --violet: #8b5cff;
+      
+      --glow-opacity: 0.85;
+      --bg-gradient: radial-gradient(circle at top right, rgba(139,92,255,.12), transparent 28%),
+                     radial-gradient(circle at 20% 0%, rgba(255,79,216,.12), transparent 22%),
+                     linear-gradient(180deg, #0b0d12 0%, #0e1118 100%);
+    }
+
+    [data-theme="light"] {
+      /* Matrix Shift: Low-friction sleek silver/white cyber aesthetic */
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-2: #edf1f7;
+      --surface-3: #e2e8f0;
+      --surface-4: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-faint: #94a3b8;
+      --divider: rgba(15, 23, 42, 0.08);
+      
+      /* Slightly deeper hues for visibility on light surfaces while maintaining neon signatures */
+      --magenta: #e11d48;
+      --cyan: #06b6d4;
+      --violet: #6d28d9;
+      
+      --glow-opacity: 0.4;
+      --bg-gradient: radial-gradient(circle at top right, rgba(109,40,217,.06), transparent 30%),
+                     radial-gradient(circle at 20% 0%, rgba(225,29,72,.06), transparent 25%),
+                     linear-gradient(180deg, #f4f6fa 0%, #e2e8f0 100%);
+    }
+
+    /* ⚡ UNIVERSAL SMOOTH SHIFTING MECHANICS */
+    body, header, .card, .panel, .btn, input, select, aside, footer, h1, h2, h3, h4, p, span, textarea, label {
+      transition: background var(--transition), 
+                  background-color var(--transition), 
+                  border-color var(--transition), 
+                  color var(--transition), 
+                  box-shadow var(--transition),
+                  transform var(--transition);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-gradient);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: var(--text-base);
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px rgba(57, 213, 255, .18);
+      border-radius: 12px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -50px;
+      background: var(--cyan);
+      color: #001018;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-sm);
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--content));
+      margin-inline: auto;
+    }
+
+    .section {
+      padding: clamp(3rem, 7vw, 6rem) 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: .5rem;
+      align-items: center;
+      padding: .45rem .8rem;
+      background: rgba(57, 213, 255, .08);
+      border: 1px solid rgba(57, 213, 255, .25);
+      border-radius: 999px;
+      color: var(--cyan);
+      font-size: var(--text-xs);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .display {
+      font-family: var(--font-display);
+      line-height: 1.02;
+      letter-spacing: .02em;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    .faint {
+      color: var(--text-faint);
+    }
+
+    .grid {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    /* BUTTON SYSTEMS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .65rem;
+      min-height: 48px;
+      padding: .9rem 1.15rem;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--magenta), #ff74d1);
+      color: #180014;
+      box-shadow: 0 12px 30px rgba(255, 79, 216, .22);
+    }
+
+    .btn-secondary {
+      background: rgba(57, 213, 255, .08);
+      border-color: rgba(57, 213, 255, .3);
+      color: var(--cyan);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, .03);
+      border-color: var(--divider);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .5rem .8rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid var(--divider);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .chip.active-chip {
+      background: rgba(57, 213, 255, .15);
+      border-color: rgba(57, 213, 255, .4);
+      color: var(--cyan);
+    }
+
+    .card, .panel {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      border-radius: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .panel {
+      padding: var(--space-6);
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 13, 18, .78);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 78px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      font-weight: 800;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255, 79, 216, .18), rgba(57, 213, 255, .16));
+      border: 1px solid rgba(255, 255, 255, .14);
+      box-shadow: inset 0 0 20px rgba(57, 213, 255, .08);
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+      color: var(--cyan);
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      letter-spacing: .08em;
+    }
+
+    .nav-links, .utility {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-links a, .utility button, .utility a {
+      padding: .7rem .8rem;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .nav-links a:hover, .utility button:hover, .utility a:hover, .nav-links a.active {
+      background: rgba(255, 255, 255, .04);
+      color: var(--text);
+    }
+
+    /* HERO LAYOUT */
+    .hero {
+      padding: clamp(3rem, 8vw, 6rem) 0 2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: var(--space-8);
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.5rem, 5vw, 5.3rem);
+      margin: 1rem 0 1.25rem;
+      max-width: 11ch;
+    }
+
+    .hero-copy p {
+      max-width: 58ch;
+      color: var(--text-muted);
+    }
+
+    .hero-actions, .stack-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .8rem;
+      margin-top: 1.4rem;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 540px;
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .015)),
+                  radial-gradient(circle at 50% 30%, rgba(57, 213, 255, .12), transparent 22%),
+                  radial-gradient(circle at 60% 65%, rgba(255, 79, 216, .15), transparent 28%),
+                  var(--surface);
+      border: 1px solid rgba(255, 255, 255, .08);
+      overflow: hidden;
+    }
+
+    .grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, .04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.9) 30%, rgba(0,0,0,.95));
+    }
+
+    .tumbler-wrap {
+      position: absolute;
+      inset: auto 10% 6% 10%;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .tumbler {
+      width: min(320px, 55vw);
+      aspect-ratio: 0.62/1;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    /* TUMBLER PREVIEW MODEL RENDERING */
+    .cup-body {
+      position: absolute;
+      inset: 4% 14%;
+      border-radius: 26px 26px 32px 32px;
+      background: linear-gradient(180deg, #0f1116 0%, #181d27 60%, #0f1218 100%);
+      border: 1px solid rgba(255, 255, 255, .1);
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, .04), 0 30px 50px rgba(0, 0, 0, .48);
+    }
+
+    [data-shell="graphite"] .cup-body {
+      background: linear-gradient(180deg, #2c2f38 0%, #404452 60%, #252830 100%);
+    }
+    [data-shell="stealth"] .cup-body {
+      background: linear-gradient(180deg, #090a0d 0%, #111317 60%, #07080a 100%);
+    }
+
+    .cup-lid {
+      position: absolute;
+      left: 19%;
+      right: 19%;
+      top: 0;
+      height: 10%;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #2a3140, #171c25);
+      border: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .cup-base {
+      position: absolute;
+      left: 17%;
+      right: 17%;
+      bottom: 0;
+      height: 7%;
+      border-radius: 0 0 22px 22px;
+      background: linear-gradient(180deg, #202736, #0d1118);
+      border: 1px solid rgba(255, 255, 255, .1);
+    }
+
+    .hex-col {
+      position: absolute;
+      inset: 18% 23% 16% 23%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hex {
+      position: relative;
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+      border: 1px solid rgba(255, 255, 255, .12);
+      min-height: 94px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .04), rgba(0, 0, 0, .18));
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, .04);
+    }
+
+    .hex::after {
+      content: "";
+      position: absolute;
+      width: 70%;
+      height: 70%;
+      clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+      filter: blur(6px);
+      opacity: .95;
+    }
+
+    [data-glow="magenta"] .hex::after, .hex.magenta::after {
+      background: rgba(255, 79, 216, .8);
+      box-shadow: 0 0 30px rgba(255, 79, 216, .9);
+      color: var(--magenta);
+    }
+    [data-glow="cyan"] .hex::after, .hex.cyan::after {
+      background: rgba(57, 213, 255, .85);
+      box-shadow: 0 0 32px rgba(57, 213, 255, .9);
+      color: var(--cyan);
+    }
+    [data-glow="violet"] .hex::after, .hex.violet::after {
+      background: rgba(139, 92, 255, .8);
+      box-shadow: 0 0 28px rgba(139, 92, 255, .8);
+      color: var(--violet);
+    }
+
+    /* ⚡ HEX GLOW OSCILLATIONS */
+    @keyframes cyber-pulse {
+      0%, 100% {
+        opacity: var(--glow-opacity);
+        filter: blur(6px) drop-shadow(0 0 12px currentColor);
+      }
+      50% {
+        opacity: calc(var(--glow-opacity) - 0.25);
+        filter: blur(8px) drop-shadow(0 0 6px currentColor);
+      }
+    }
+
+    .hex::after {
+      animation: cyber-pulse 4s ease-in-out infinite;
+    }
+
+    .hex:nth-child(even)::after {
+      animation-delay: -2s;
+    }
+
+    .hero-stats {
+      position: absolute;
+      right: 1rem;
+      bottom: 1rem;
+      display: grid;
+      gap: 1rem;
+      width: min(290px, 90%);
+      z-index: 10;
+    }
+
+    .stat-card {
+      padding: 1rem 1.1rem;
+      border-radius: 18px;
+      background: rgba(10, 14, 20, .7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    /* ⚡ KINETIC SCROLL REVEALS */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 800ms cubic-bezier(.16,1,.3,1), transform 800ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .scroll-reveal.reveal-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger reveals */
+    .scroll-reveal .eyebrow,
+    .scroll-reveal h1,
+    .scroll-reveal p,
+    .scroll-reveal .hero-actions,
+    .scroll-reveal .trust-row {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1000ms cubic-bezier(.16,1,.3,1), transform 1000ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .scroll-reveal.reveal-active .eyebrow { opacity: 1; transform: translateY(0); transition-delay: 100ms; }
+    .scroll-reveal.reveal-active h1 { opacity: 1; transform: translateY(0); transition-delay: 250ms; }
+    .scroll-reveal.reveal-active p { opacity: 1; transform: translateY(0); transition-delay: 400ms; }
+    .scroll-reveal.reveal-active .hero-actions { opacity: 1; transform: translateY(0); transition-delay: 550ms; }
+    .scroll-reveal.reveal-active .trust-row { opacity: 1; transform: translateY(0); transition-delay: 700ms; }
+
+    /* Benefit strip staggers */
+    .scroll-reveal .benefit {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: opacity 800ms cubic-bezier(.16,1,.3,1), transform 800ms cubic-bezier(.16,1,.3,1);
+    }
+    .scroll-reveal.reveal-active .benefit:nth-child(1) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 100ms; }
+    .scroll-reveal.reveal-active .benefit:nth-child(2) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 200ms; }
+    .scroll-reveal.reveal-active .benefit:nth-child(3) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 300ms; }
+    .scroll-reveal.reveal-active .benefit:nth-child(4) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 400ms; }
+    .scroll-reveal.reveal-active .benefit:nth-child(5) { opacity: 1; transform: translateY(0) scale(1); transition-delay: 500ms; }
+
+    /* Product card pop and lift */
+    .scroll-reveal .product-card {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1000ms cubic-bezier(.16,1,.3,1), transform 1000ms cubic-bezier(.16,1,.3,1), border-color 300ms ease, box-shadow 300ms ease;
+    }
+    .scroll-reveal.reveal-active .product-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .scroll-reveal.reveal-active .product-card:nth-child(1) { transition-delay: 100ms; }
+    .scroll-reveal.reveal-active .product-card:nth-child(2) { transition-delay: 200ms; }
+    .scroll-reveal.reveal-active .product-card:nth-child(3) { transition-delay: 300ms; }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(57, 213, 255, 0.4);
+      box-shadow: 0 16px 40px rgba(57, 213, 255, 0.15), 0 0 15px rgba(57, 213, 255, 0.08);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 3vw, 3rem);
+    }
+
+    .benefits {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .benefit {
+      padding: 1.25rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid var(--divider);
+    }
+
+    .benefit strong {
+      display: block;
+      margin-bottom: .4rem;
+    }
+
+    .collections {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-card {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-media {
+      position: relative;
+      aspect-ratio: 1.02;
+      background: radial-gradient(circle at top, rgba(57, 213, 255, .12), transparent 24%),
+                  linear-gradient(180deg, #0f131d, #171d29);
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .mini-cup {
+      margin-inline: auto;
+      width: 140px;
+      aspect-ratio: .62/1;
+      position: relative;
+    }
+
+    .mini-cup .cup-body { inset: 6% 16%; }
+    .mini-cup .cup-lid { left: 20%; right: 20%; height: 11%; }
+    .mini-cup .cup-base { left: 19%; right: 19%; height: 8%; }
+    .mini-cup .hex-col { inset: 22% 28% 18% 28%; gap: 8px; }
+    .mini-cup .hex { min-height: 42px; }
+
+    .badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+    }
+
+    .wishlist {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, .32);
+      border: 1px solid rgba(255, 255, 255, .08);
+      display: grid;
+      place-items: center;
+    }
+
+    .product-body {
+      padding: 1.1rem;
+      display: grid;
+      gap: .85rem;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      color: #ffd36d;
+      font-size: var(--text-xs);
+    }
+
+    .swatches {
+      display: flex;
+      gap: .55rem;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .5rem .7rem;
+      border-radius: 999px;
+      border: 1px solid var(--divider);
+      background: rgba(255, 255, 255, .03);
+      font-size: var(--text-xs);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+    }
+
+    /* ⚡ EXPLODED-VIEW INTERACTIVE DEPTH */
+    .story {
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+    }
+
+    .story-visual {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .story-frame {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(255, 255, 255, .015));
+      overflow: hidden;
+      perspective: 1000px;
+    }
+
+    .exploded {
+      position: absolute;
+      inset: 10%;
+      transform-style: preserve-3d;
+      transition: transform 600ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .exploded > div {
+      position: absolute;
+      border: 1px solid rgba(255, 255, 255, .1);
+      border-radius: 20px;
+      background: rgba(18, 22, 33, .72);
+      backdrop-filter: blur(10px);
+      transition: transform 500ms cubic-bezier(.16,1,.3,1), filter 500ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .exploded .shell { inset: 18% 34% 18% 34%; }
+    .exploded .panels { inset: 22% 39% 22% 39%; box-shadow: 0 0 30px rgba(255, 79, 216, .16); }
+    .exploded .core { inset: 10% 43% 10% 43%; }
+    .exploded .ring { inset: 5% 32% auto 32%; height: 12%; }
+
+    .story-visual:hover .exploded .core {
+      transform: translateZ(40px) scale(1.05);
+      filter: drop-shadow(0 0 25px rgba(57, 213, 255, 0.3));
+    }
+    .story-visual:hover .exploded .panels {
+      transform: translateZ(20px) scale(1.02);
+    }
+    .story-visual:hover .exploded .shell {
+      transform: translateZ(-20px) scale(0.98);
+    }
+    .story-visual:hover .exploded .ring {
+      transform: translateY(-30px) translateZ(50px);
+    }
+
+    /* CATALOG SIDEBAR & FILTER LAYOUTS */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+
+    .shop-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: var(--space-6);
+    }
+
+    .filter-panel {
+      position: sticky;
+      top: 96px;
+      align-self: start;
+      padding: 1.5rem;
+    }
+
+    .filter-group {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .07);
+    }
+
+    .filter-group:last-child {
+      border-bottom: none;
+    }
+
+    .filter-group h3 {
+      font-size: var(--text-sm);
+      margin-bottom: .7rem;
+    }
+
+    .check-list {
+      display: grid;
+      gap: .6rem;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+      cursor: pointer;
+    }
+
+    .check input {
+      accent-color: var(--cyan);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .shop-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .inline-controls {
+      display: flex;
+      gap: .8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .select, input[type="search"], input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%;
+      background: var(--surface-3);
+      border: 1px solid var(--divider);
+      border-radius: 14px;
+      padding: .92rem 1rem;
+      color: var(--text);
+    }
+
+    .select:focus, input:focus, textarea:focus {
+      border-color: rgba(57, 213, 255, .5);
+      outline: none;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* DYNAMIC FORGE CONFIGURATOR */
+    .configurator {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: var(--space-6);
+    }
+
+    .preview-stage {
+      min-height: 520px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .config-panel {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .step {
+      padding: 1.25rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .08);
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .option-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .option-button {
+      min-height: 48px;
+      padding: .8rem 1rem;
+      border-radius: 14px;
+      border: 1px solid var(--divider);
+      background: rgba(255, 255, 255, .03);
+      cursor: pointer;
+    }
+
+    .option-button.active {
+      border-color: rgba(57, 213, 255, .55);
+      box-shadow: inset 0 0 0 1px rgba(57, 213, 255, .45), 0 0 0 4px rgba(57, 213, 255, .09);
+      background: rgba(57, 213, 255, .08);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .price {
+      font-size: clamp(2rem, 3vw, 2.6rem);
+      font-weight: 800;
+    }
+
+    .inline-note {
+      padding: .9rem 1rem;
+      border-radius: 14px;
+      background: rgba(78, 227, 138, .08);
+      border: 1px solid rgba(78, 227, 138, .24);
+      color: #cbf7dd;
+      font-size: var(--text-sm);
+    }
+
+    /* CART & CHECKOUT SYSTEMS */
+    .cart-grid, .checkout-grid, .order-confirm {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: var(--space-6);
+    }
+
+    .cart-item, .summary-line, .order-card {
+      padding: 1rem;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .03);
+      border: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 92px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--divider);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .stepper button {
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, .04);
+      display: grid;
+      place-items: center;
+      font-weight: bold;
+    }
+
+    .stepper span {
+      min-width: 44px;
+      text-align: center;
+    }
+
+    .progress {
+      height: 10px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+      transition: width 300ms ease;
+    }
+
+    .checkout-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .65rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkout-step {
+      padding: .65rem .9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .03);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .checkout-step.active {
+      background: rgba(57, 213, 255, .09);
+      border-color: rgba(57, 213, 255, .28);
+      color: var(--cyan);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    label {
+      display: grid;
+      gap: .5rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .field-help {
+      font-size: var(--text-xs);
+      color: var(--text-faint);
+      margin-top: 0.25rem;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 3rem 0;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(8, 10, 16, .8);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      align-items: start;
+      gap: var(--space-6);
+    }
+
+    .footer-grid h3 {
+      margin-bottom: .85rem;
+    }
+
+    .footer-grid a {
+      display: block;
+      color: var(--text-muted);
+      padding: .35rem 0;
+    }
+
+    .announcement {
+      padding: .75rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .05);
+      background: rgba(57, 213, 255, .04);
+    }
+
+    .announcement .container {
+      display: flex;
+      justify-content: center;
+      gap: .8rem;
+      flex-wrap: wrap;
+      color: var(--cyan);
+      font-size: var(--text-xs);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotateY(0deg) rotateX(0deg); }
+      50% { transform: translateY(-10px) rotateY(8deg) rotateX(4deg); }
+    }
+
+    /* 💬 HUD SUPPORT CHATBOT */
+    .cyber-bot-container {
+      position: fixed;
+      bottom: var(--space-4);
+      right: var(--space-4);
+      z-index: 1000;
+    }
+
+    .bot-trigger {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid rgba(57, 213, 255, .3);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 32px rgba(0,0,0,.4), 0 0 15px rgba(57, 213, 255, .15);
+      transition: transform var(--transition);
+      position: relative;
+    }
+    .bot-trigger:hover {
+      transform: scale(1.05) rotate(5deg);
+    }
+
+    .pulse-indicator {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+    }
+
+    .bot-window {
+      position: absolute;
+      bottom: 72px;
+      right: 0;
+      width: min(360px, 90vw);
+      height: 48px;
+      max-height: 500px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(20px) scale(0.95);
+      pointer-events: none;
+      transition: opacity var(--transition), transform var(--transition), height var(--transition);
+      overflow: hidden;
+    }
+    .bot-window.open {
+      height: 480px;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: all;
+    }
+
+    .bot-header {
+      padding: var(--space-3) var(--space-4);
+      border-bottom: 1px solid var(--divider);
+      background: rgba(255, 255, 255, .02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bot-identity {
+      display: flex;
+      gap: .6rem;
+      align-items: center;
+    }
+    .bot-avatar {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .bot-header h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      letter-spacing: 0.05em;
+      color: var(--cyan);
+    }
+
+    .bot-messages {
+      flex: 1;
+      padding: var(--space-4);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      font-size: var(--text-sm);
+    }
+    .msg {
+      padding: .65rem .85rem;
+      border-radius: 12px;
+      max-width: 85%;
+      line-height: 1.4;
+    }
+    .msg.system {
+      background: rgba(57, 213, 255, .05);
+      border: 1px solid rgba(57, 213, 255, .15);
+      color: #c8f5ff;
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: var(--surface-4);
+      color: var(--text);
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .bot-footer {
+      padding: var(--space-3);
+      border-top: 1px solid var(--divider);
+      display: flex;
+      gap: .5rem;
+    }
+    .bot-footer input {
+      padding: .6rem .8rem;
+      border-radius: 10px;
+      font-size: var(--text-sm);
+    }
+    .bot-footer button {
+      min-height: 38px;
+      padding: 0 1rem;
+      border-radius: 10px;
+      font-size: var(--text-sm);
+    }
+
+    /* 🤖 SEAMLESS SPLIT SCREEN BOOT OVERLAY */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: transparent;
+    }
+
+    .split-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      background: #080a0f;
+      transition: transform 1000ms cubic-bezier(.85, 0, .15, 1);
+      z-index: 1;
+      border-color: rgba(57, 213, 255, 0.15);
+    }
+
+    .split-panel.left {
+      left: 0;
+      border-right: 1px solid var(--divider);
+    }
+
+    .split-panel.right {
+      right: 0;
+      border-left: 1px solid var(--divider);
+    }
+
+    .intro-overlay.dismissed .split-panel.left {
+      transform: translateX(-100%);
+    }
+
+    .intro-overlay.dismissed .split-panel.right {
+      transform: translateX(100%);
+    }
+
+    .intro-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 480px;
+      width: 90vw;
+      gap: 1.25rem;
+      transition: opacity 600ms cubic-bezier(.16,1,.3,1), transform 600ms cubic-bezier(.16,1,.3,1);
+    }
+
+    .intro-overlay.dismissed .intro-content {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    .hud-scanner {
+      position: relative;
+      width: 80px;
+      height: 80px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .hud-hex {
+      font-size: 42px;
+      color: var(--cyan);
+      text-shadow: 0 0 15px var(--cyan);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .hud-pulse {
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--cyan);
+      border-radius: 50%;
+      opacity: 0.15;
+      animation: scanner-pulse 2s infinite linear;
+    }
+
+    @keyframes scanner-pulse {
+      0% { transform: scale(0.6); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    .intro-title {
+      font-size: 2.2rem;
+      letter-spacing: 0.25em;
+      color: var(--text);
+      font-family: var(--font-display);
+    }
+
+    .intro-subtitle {
+      font-size: var(--text-xs);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .intro-console {
+      width: 100%;
+      font-family: monospace;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--divider);
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-height: 105px;
+    }
+
+    .console-line {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .console-line.success {
+      color: var(--text-faint);
+    }
+
+    .console-line.highlighted {
+      color: var(--cyan);
+      text-shadow: 0 0 8px var(--cyan);
+    }
+
+    .intro-loader-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .intro-loader-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    }
+
+    .btn-enter-terminal {
+      animation: alert-glow 1.5s infinite alternate;
+      width: 100%;
+    }
+
+    @keyframes alert-glow {
+      from { box-shadow: 0 12px 30px rgba(57, 213, 255, .25); }
+      to { box-shadow: 0 12px 40px rgba(57, 213, 255, .45), 0 0 12px var(--cyan); }
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 1100px) {
+      .hero-grid, .story, .shop-layout, .configurator, .cart-grid, .checkout-grid, .order-confirm {
+        grid-template-columns: 1fr;
+      }
+      .benefits, .collections, .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .filter-panel, .purchase-panel {
+        position: static;
+      }
+      .hero-visual {
+        min-height: 460px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      .utility a:not(.cart-link) { display: none; }
+      .benefits, .collections, .product-grid, .split, .form-grid { grid-template-columns: 1fr; }
+      .hero-copy h1 { max-width: 14ch; }
+      .hero-visual { min-height: 420px; }
+      .hero-stats { position: static; width: 100%; padding-top: 1rem; }
+      .cart-item { grid-template-columns: 1fr; }
+    }
+  </style>
+  
+  <!-- Alpine.js (State Engine Fallback for Standalone HTML) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body x-data="neonhexStore()">
+  
+  <!-- skip link -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- =========================================================================
+     🤖 STANDALONE HUD BOOTSPLASH OVERLAY
+     ========================================================================= -->
+  <div class="intro-overlay" :class="isEntering ? 'dismissed' : ''" x-show="!introDismissed" x-transition.opacity.duration.500ms>
+    <div class="split-panel left"></div>
+    <div class="split-panel right"></div>
+    
+    <div class="intro-content">
+      <div class="hud-scanner">
+        <div class="hud-hex">⬡</div>
+        <div class="hud-pulse"></div>
+      </div>
+      
+      <h2 class="display intro-title">NEONHEX // CORE</h2>
+      <p class="faint intro-subtitle">Performance Hydration Interface</p>
+      
+      <div class="intro-console">
+        <div class="console-line success">
+          <span>[0%] VACUUM ISOLATION WALLS ARMED</span>
+          <span>[OK]</span>
+        </div>
+        <div class="console-line success" x-show="loaderPercent >= 35">
+          <span>[35%] CALIBRATING GLOW-MATRIX VOLTAGE</span>
+          <span>[OK]</span>
+        </div>
+        <div class="console-line success" x-show="loaderPercent >= 70">
+          <span>[70%] SYNCHRONIZING PAISE LEDGERS</span>
+          <span>[OK]</span>
+        </div>
+        <div class="console-line success highlighted" x-show="loaderPercent >= 100">
+          <span>[100%] SYSTEM SECURED. INTERFACE DEPLOYABLE.</span>
+          <span>[READY]</span>
+        </div>
+      </div>
+
+      <div class="intro-loader-bar">
+        <div class="intro-loader-fill" :style="`width: ${loaderPercent}%`"></div>
+      </div>
+
+      <button 
+        type="button" 
+        class="btn btn-primary btn-enter-terminal"
+        x-show="loaderPercent >= 100"
+        @click="enterTerminal()"
+        x-transition
+      >
+        ENTER CORE INTERFACE
+      </button>
+    </div>
+  </div>
+
+  <!-- Announcement Bar -->
+  <div class="announcement">
+    <div class="container">
+      <span>Free shipping above ₹2,999</span>
+      <span>•</span>
+      <span>Guest checkout active</span>
+      <span>•</span>
+      <span>Easy 7-day returns on Cyber carry configurations</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="NEONHEX Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M7 4h10l4 8-4 8H7l-4-8 4-8Z" />
+            <path d="M9 8h6l2 4-2 4H9l-2-4 2-4Z" />
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">NEONHEX</span><br />
+          <span class="faint" style="font-size: 11px; letter-spacing: 0.1em;">Performance Standalone Systems</span>
+        </span>
+      </a>
+      
+      <nav class="nav-links" aria-label="Header Links">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#build">Custom Build</a>
+        <a href="#technology">Technology</a>
+        <a href="#checkout">Checkout Stack</a>
+      </nav>
+
+      <div class="utility">
+        <button class="btn btn-ghost" type="button" @click="toggleTheme()">
+          <span x-text="theme === 'dark' ? '☀ Light Shift' : '🌙 Cyber Dark'"></span>
+        </button>
+        <a href="#checkout" class="cart-link btn btn-secondary">
+          Cart (<span x-text="getCartItemCount()"></span>)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO SECTION -->
+    <section class="hero scroll-reveal reveal-active" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Limited Drop Array • Cyber Carry System</span>
+          <h1 class="display">The tumbler built for after-dark carry.</h1>
+          <p>Holds thermal stability up to 18 hours cold or 10 hours hot. Integrates robust grip contour geometry with customized cybernetic glows to elevate your hydration gear.</p>
+          
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#shop">Shop Drop</a>
+            <a class="btn btn-secondary" href="#build">Build Yours</a>
+            <a class="btn btn-ghost" href="#technology">Explore Exploded Schematic</a>
+          </div>
+          
+          <div class="trust-row">
+            <span class="chip">★ 4.9 from 3,281 pilots</span>
+            <span class="chip">Secure Webhooks</span>
+            <span class="chip">Dispatches in 24h</span>
+          </div>
+        </div>
+
+        <!-- Featured Tumbler visual -->
+        <div class="hero-visual" aria-label="Featured Tumbler Visual Preview">
+          <div class="hero-stage" data-shell="stealth" data-glow="magenta">
+            <div class="grid-overlay" aria-hidden="true"></div>
+            
+            <div class="tumbler-wrap">
+              <div class="tumbler">
+                <div class="cup-lid"></div>
+                <div class="cup-body"></div>
+                <div class="hex-col">
+                  <div class="hex magenta"></div>
+                  <div class="hex cyan"></div>
+                  <div class="hex violet"></div>
+                  <div class="hex magenta"></div>
+                  <div class="hex cyan"></div>
+                  <div class="hex violet"></div>
+                </div>
+                <div class="cup-base"></div>
+              </div>
+            </div>
+
+            <div class="hero-stats">
+              <div class="stat-card">
+                <p class="faint">Vacuum core stability</p>
+                <p><strong>18h cold</strong> • 10h hot</p>
+              </div>
+              <div class="stat-card">
+                <p class="faint">Drop inventory alert</p>
+                <p style="color: var(--error)"><strong>Only 4 units left</strong> in Magenta Core</p>
+              </div>
+              <div class="stat-card">
+                <p class="faint">Configure registry</p>
+                <p><strong>Live monogram</strong> and pricing previews</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS STRIP -->
+    <section class="section scroll-reveal reveal-active">
+      <div class="container grid benefits">
+        <div class="benefit">
+          <strong>Vacuum Core</strong>
+          <span class="muted">Dual-wall copper isolation layers protect fluid stability.</span>
+        </div>
+        <div class="benefit">
+          <strong>Flip Lock Lid</strong>
+          <span class="muted">Silicone seals hold tight against high vibrations.</span>
+        </div>
+        <div class="benefit">
+          <strong>Armored Shell</strong>
+          <span class="muted">High-friction powder finishes resist drops and scratches.</span>
+        </div>
+        <div class="benefit">
+          <strong>Hex Contour</strong>
+          <span class="muted">Grip geometry improves hold without sleeves.</span>
+        </div>
+        <div class="benefit">
+          <strong>Pilot Safe</strong>
+          <span class="muted">Standard base slots easily into commuter cup holders.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED COLLECTIONS -->
+    <section class="section scroll-reveal reveal-active" id="collections">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Baseline Models</span>
+            <h2 class="display">Carry editions engineered to last.</h2>
+          </div>
+          <a href="#shop" class="btn btn-ghost">View All Catalog</a>
+        </div>
+
+        <div class="grid collections">
+          <template x-for="prod in masterProducts" :key="prod.id">
+            <article class="card product-card">
+              <div class="product-media">
+                <span class="chip badge active-chip" x-show="prod.limitedDrop">Limited Drop</span>
+                <span class="chip badge active-chip" style="border-color: var(--cyan);" x-show="prod.bestseller">Bestseller</span>
+                <span class="chip badge active-chip" style="border-color: var(--violet);" x-show="prod.new">New Edition</span>
+                <button class="wishlist" aria-label="Wishlist">♡</button>
+                
+                <div class="mini-cup">
+                  <div class="cup-lid"></div>
+                  <div class="cup-body" :style="`background: ${prod.color === 'Magenta' ? 'linear-gradient(180deg, #101217, #1c202a)' : prod.color === 'Cyan' ? 'linear-gradient(180deg, #090e14, #121c27)' : 'linear-gradient(180deg, #130f18, #221a2b)'}`"></div>
+                  <div class="hex-col">
+                    <div class="hex" :class="prod.color.toLowerCase()"></div>
+                    <div class="hex" :class="prod.color.toLowerCase()"></div>
+                    <div class="hex" :class="prod.color.toLowerCase()"></div>
+                    <div class="hex" :class="prod.color.toLowerCase()"></div>
+                  </div>
+                  <div class="cup-base"></div>
+                </div>
+              </div>
+
+              <div class="product-body">
+                <div class="rating">★★★★★ <span class="muted" x-text="`${prod.rating} (${prod.reviews})`"></span></div>
+                <div>
+                  <h3 x-text="prod.name"></h3>
+                  <p class="muted" x-text="prod.description"></p>
+                </div>
+                <div class="price-row">
+                  <strong class="price" style="font-size: 1.45rem;" x-text="`₹${(prod.basePricePaise / 100).toLocaleString('en-IN')}`"></strong>
+                  <button class="btn btn-secondary" @click="quickAdd(prod)">Quick Add</button>
+                </div>
+              </div>
+            </article>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNOLOGY STORY WITH EXPLODED schematics -->
+    <section class="section scroll-reveal reveal-active" id="technology">
+      <div class="container story">
+        <div>
+          <span class="eyebrow">Engineering Blueprint</span>
+          <h2 class="display" style="margin: 1rem 0;">Engineered like gear. Handled like ritual.</h2>
+          <p class="muted">Hover or tilt over the schematic diagram to inspect our isolated multi-layered thermal core assembly. Hover depth coordinates render 3D-tilts dynamically.</p>
+          
+          <div class="grid" style="margin-top: 1.4rem;">
+            <div class="panel">
+              <strong>1. Vacuum Core Vessel</strong>
+              <p class="muted">Dual-wall clinical steel block with high negative pressure vacuum space.</p>
+            </div>
+            <div class="panel">
+              <strong>2. Contoured Armored Shell</strong>
+              <p class="muted">Anti-scratch powder coat wrapped around geometric facets to optimize pilot hand grip friction.</p>
+            </div>
+            <div class="panel">
+              <strong>3. Glowing Ambient Hexagons</strong>
+              <p class="muted">Out-of-phase glowing panels reflecting night carry orientation lights.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Exploded Interactive Stage -->
+        <div class="story-visual" id="explodedContainer">
+          <div class="story-frame">
+            <div class="exploded" id="explodedView">
+              <div class="ring" style="border: 2px dashed var(--cyan);"><p style="font-size: 10px; text-align: center; margin: 4px;">SEAL RING</p></div>
+              <div class="shell" style="border: 2px solid var(--magenta);"><p style="font-size: 10px; text-align: center; margin: 4px;">OUTER SHELL</p></div>
+              <div class="panels" style="border: 2px solid var(--cyan);"><p style="font-size: 10px; text-align: center; margin: 4px;">GLOW CORE</p></div>
+              <div class="core" style="border: 2px solid var(--violet);"><p style="font-size: 10px; text-align: center; margin: 4px;">STEEL CORE</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP PRODUCT CATALOG WITH computed filtering -->
+    <section class="section scroll-reveal reveal-active" id="shop">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Catalog Array</span>
+            <h2 class="display">Scrub and filter cyber carry configurations.</h2>
+          </div>
+        </div>
+
+        <div class="shop-layout">
+          <!-- Sidebar Filters -->
+          <aside class="card filter-panel">
+            <div class="filter-group">
+              <h3>Search Grid</h3>
+              <input type="search" placeholder="Search query..." x-model="searchQuery" />
+            </div>
+
+            <div class="filter-group">
+              <h3>Finishes Glow</h3>
+              <div class="check-list">
+                <label class="check">
+                  <input type="checkbox" value="Magenta" @change="toggleColorFilter('Magenta')" :checked="selectedColors.includes('Magenta')" />
+                  Neon Magenta
+                </label>
+                <label class="check">
+                  <input type="checkbox" value="Cyan" @change="toggleColorFilter('Cyan')" :checked="selectedColors.includes('Cyan')" />
+                  Neon Cyan
+                </label>
+                <label class="check">
+                  <input type="checkbox" value="Violet" @change="toggleColorFilter('Violet')" :checked="selectedColors.includes('Violet')" />
+                  Ultraviolet
+                </label>
+              </div>
+            </div>
+
+            <div class="filter-group">
+              <h3>Volumetric Scale</h3>
+              <div class="check-list">
+                <label class="check">
+                  <input type="checkbox" value="600 ml" @change="toggleVolumeFilter('600 ml')" :checked="selectedVolumes.includes('600 ml')" />
+                  600 ml
+                </label>
+                <label class="check">
+                  <input type="checkbox" value="750 ml" @change="toggleVolumeFilter('750 ml')" :checked="selectedVolumes.includes('750 ml')" />
+                  750 ml
+                </label>
+                <label class="check">
+                  <input type="checkbox" value="900 ml" @change="toggleVolumeFilter('900 ml')" :checked="selectedVolumes.includes('900 ml')" />
+                  900 ml
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" @click="resetFilters()">
+              Load All Channels
+            </button>
+          </aside>
+
+          <!-- Products grid -->
+          <div>
+            <div class="shop-top">
+              <div class="inline-controls">
+                <template x-for="c in selectedColors" :key="c">
+                  <span class="chip active-chip" @click="toggleColorFilter(c)" x-text="`${c} ✕`"></span>
+                </template>
+                <template x-for="v in selectedVolumes" :key="v">
+                  <span class="chip active-chip" @click="toggleVolumeFilter(v)" x-text="`${v} ✕`"></span>
+                </template>
+              </div>
+
+              <div class="inline-controls">
+                <select class="select" x-model="sortBy">
+                  <option value="Popularity">Popularity</option>
+                  <option value="Newest">Newest</option>
+                  <option value="Price: Low to high">Price: Low to high</option>
+                  <option value="Rating">Rating</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid product-grid">
+              <template x-for="prod in computedFilteredProducts()" :key="prod.id">
+                <article class="card product-card">
+                  <div class="product-media">
+                    <button class="wishlist">♡</button>
+                    <div class="mini-cup">
+                      <div class="cup-lid"></div>
+                      <div class="cup-body" :style="`background: ${prod.color === 'Magenta' ? 'linear-gradient(180deg, #101217, #1c202a)' : prod.color === 'Cyan' ? 'linear-gradient(180deg, #090e14, #121c27)' : 'linear-gradient(180deg, #130f18, #221a2b)'}`"></div>
+                      <div class="hex-col">
+                        <div class="hex" :class="prod.color.toLowerCase()"></div>
+                        <div class="hex" :class="prod.color.toLowerCase()"></div>
+                        <div class="hex" :class="prod.color.toLowerCase()"></div>
+                        <div class="hex" :class="prod.color.toLowerCase()"></div>
+                      </div>
+                      <div class="cup-base"></div>
+                    </div>
+                  </div>
+                  <div class="product-body">
+                    <h3 x-text="prod.name"></h3>
+                    <p class="muted" style="font-size: 0.85rem;" x-text="prod.description"></p>
+                    <div class="price-row">
+                      <strong x-text="`₹${(prod.basePricePaise / 100).toLocaleString('en-IN')}`"></strong>
+                      <button class="btn btn-secondary" @click="quickAdd(prod)">Quick Add</button>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM CONFIGURATOR TERMINAL -->
+    <section class="section scroll-reveal reveal-active" id="build">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Custom Forge Terminal</span>
+            <h2 class="display">Create your bespoke carry.</h2>
+            <p class="muted">Configure finish shields, out-of-phase ambient color glows, and dynamic accessories. Watch pricing calculate in real-time.</p>
+          </div>
+        </div>
+
+        <div class="configurator">
+          <!-- Left Model Preview -->
+          <div class="card preview-stage" :data-shell="configShell === 'Stealth Black' ? 'stealth' : 'graphite'" :data-glow="configGlow === 'Neon Magenta' ? 'magenta' : configGlow === 'Neon Cyan' ? 'cyan' : 'violet'">
+            <div class="grid-overlay" aria-hidden="true"></div>
+            <div class="tumbler-wrap">
+              <div class="tumbler">
+                <div class="cup-lid"></div>
+                <div class="cup-body"></div>
+                <div class="hex-col">
+                  <div class="hex"></div>
+                  <div class="hex"></div>
+                  <div class="hex"></div>
+                  <div class="hex"></div>
+                  <div class="hex"></div>
+                  <div class="hex"></div>
+                </div>
+                <div class="cup-base"></div>
+              </div>
+            </div>
+            <div style="position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: var(--text-lg); letter-spacing: 0.2em; color: var(--text); opacity: 0.8;" x-show="configMonogram">
+              [ <span x-text="configMonogram"></span> ]
+            </div>
+          </div>
+
+          <!-- Right Selection Controls -->
+          <aside class="config-panel">
+            <div class="step">
+              <h3>1. Shield Powder Finish</h3>
+              <div class="option-buttons">
+                <button class="option-button" :class="configShell === 'Stealth Black' ? 'active' : ''" @click="configShell = 'Stealth Black'">Stealth Black</button>
+                <button class="option-button" :class="configShell === 'Graphite Smoke' ? 'active' : ''" @click="configShell = 'Graphite Smoke'">Graphite Smoke</button>
+              </div>
+            </div>
+
+            <div class="step">
+              <h3>2. Out-of-Phase Ambient Glow</h3>
+              <div class="option-buttons">
+                <button class="option-button" :class="configGlow === 'Neon Magenta' ? 'active' : ''" @click="configGlow = 'Neon Magenta'">Neon Magenta</button>
+                <button class="option-button" :class="configGlow === 'Neon Cyan' ? 'active' : ''" @click="configGlow = 'Neon Cyan'">Neon Cyan</button>
+                <button class="option-button" :class="configGlow === 'Ultraviolet' ? 'active' : ''" @click="configGlow = 'Ultraviolet'">Ultraviolet</button>
+              </div>
+            </div>
+
+            <div class="step">
+              <h3>3. Dynamic Monogram Engraving</h3>
+              <input type="text" placeholder="Enter alphanumeric label (Max 12)" :value="configMonogram" @input="validateMonogram($event)" />
+              <span class="field-help">Strict limit: 12 alphanumeric coordinates. Spaces and special characters are automatically scrubbed. Laser surcharge: +₹199 applies.</span>
+            </div>
+
+            <div class="step">
+              <h3>4. Fulfillment Accessories</h3>
+              <div class="check-list">
+                <label class="check">
+                  <input type="checkbox" x-model="configStrap" />
+                  Flip Lock Attachment Strap (+₹299)
+                </label>
+                <label class="check">
+                  <input type="checkbox" x-model="configStrawLid" />
+                  High-Flow Commuter Straw Lid (+₹249)
+                </label>
+                <label class="check">
+                  <input type="checkbox" x-model="configCoaster" />
+                  Silicon Shock-Absorbent Coaster (+₹399)
+                </label>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="price-row">
+                <span class="muted">Custom Subtotal</span>
+                <strong class="price" x-text="`₹${(getConfigTotal() / 100).toLocaleString('en-IN')}`"></strong>
+              </div>
+              <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" @click="saveCustomConfig()">
+                Secure & Add to Cart
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT STACK & INTEGRATED CART -->
+    <section class="section scroll-reveal reveal-active" id="checkout">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Logistics Stack</span>
+            <h2 class="display">Secure transaction stack.</h2>
+          </div>
+        </div>
+
+        <!-- Steps Progress -->
+        <div class="checkout-steps">
+          <span class="checkout-step" :class="activeStep === 1 ? 'active' : ''">1. Cart Summary</span>
+          <span class="checkout-step" :class="activeStep === 2 ? 'active' : ''">2. Shipping Coordinates</span>
+          <span class="checkout-step" :class="activeStep === 3 ? 'active' : ''">3. Delivery Route</span>
+          <span class="checkout-step" :class="activeStep === 4 ? 'active' : ''">4. Payment Authorization</span>
+          <span class="checkout-step" :class="activeStep === 5 ? 'active' : ''">5. Confirmation</span>
+        </div>
+
+        <div class="progress" style="margin-bottom: 2rem;">
+          <span :style="`width: ${(activeStep - 1) * 25}%`"></span>
+        </div>
+
+        <!-- STEP 1: CART -->
+        <div class="cart-grid" x-show="activeStep === 1">
+          <div>
+            <h3>Logistics Cart Array</h3>
+            <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+              <template x-show="cart.length === 0">
+                <div class="panel" style="text-align: center; padding: 3rem 0;">
+                  <p class="faint">Your cart array is currently empty.</p>
+                </div>
+              </template>
+              <template x-for="item in cart" :key="item.id">
+                <article class="cart-item">
+                  <div class="mini-cup" style="width: 48px;">
+                    <div class="cup-lid" style="height: 8%;"></div>
+                    <div class="cup-body" style="inset: 8% 18%;"></div>
+                    <div class="cup-base" style="height: 6%;"></div>
+                  </div>
+                  <div>
+                    <h4 x-text="item.name"></h4>
+                    <p class="faint" style="font-size: 11px;" x-text="`SKU: ${item.sku}`"></p>
+                    <span class="chip" style="font-size: 10px; margin-top: 4px;" x-show="item.config.monogram" x-text="`Engraving: '${item.config.monogram}'`"></span>
+                  </div>
+                  <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+                    <strong x-text="`₹${((item.pricePaise * item.quantity) / 100).toLocaleString('en-IN')}`"></strong>
+                    <div class="stepper">
+                      <button @click="item.quantity = Math.max(0, item.quantity - 1); cleanCart();">-</button>
+                      <span x-text="item.quantity"></span>
+                      <button @click="item.quantity += 1">+</button>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </div>
+
+          <aside class="panel" style="align-self: start;">
+            <h3>Allocation Summary</h3>
+            <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; border-bottom: 1px solid var(--divider); padding-bottom: 1rem;">
+              <span class="muted">Subtotal</span>
+              <strong x-text="`₹${(getCartSubtotal() / 100).toLocaleString('en-IN')}`"></strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0 1.5rem;">
+              <h3>Final Total</h3>
+              <h2 class="display" style="color: var(--cyan);" x-text="`₹${(getCartTotal() / 100).toLocaleString('en-IN')}`"></h2>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" @click="activeStep = 2" :disabled="cart.length === 0">
+              Transition to Shipping Coordinates
+            </button>
+          </aside>
+        </div>
+
+        <!-- STEP 2: SHIPPING -->
+        <div class="checkout-grid" x-show="activeStep === 2">
+          <div class="panel" style="display: grid; gap: 1.25rem;">
+            <h3>Enter Digital Carry Coordinates</h3>
+            <div class="form-grid">
+              <label>
+                First Designation
+                <input type="text" placeholder="First Name" x-model="firstName" />
+              </label>
+              <label>
+                Last Designation
+                <input type="text" placeholder="Last Name" x-model="lastName" />
+              </label>
+            </div>
+            <label>
+              Digital Mail Link (Blur Validation)
+              <input type="email" placeholder="address@domain.com" x-model="email" @blur="validateEmail()" />
+              <span class="field-help" style="color: var(--error);" x-show="emailInvalid">Telemetry mismatch: Enter a secure, compliant email structure.</span>
+            </label>
+            <label>
+              Pincode Coordinates (Webhook Simulation)
+              <input type="text" placeholder="6 digits, e.g. 110001" x-model="pinCode" @input="validatePin()" />
+              <span class="field-help" style="color: var(--error);" x-show="pinError" x-text="pinError"></span>
+              <span class="field-help" style="color: var(--success);" x-show="pinValid">Fulfillment drop available for this delivery routing.</span>
+            </label>
+            <label>
+              Terminal Address
+              <textarea placeholder="Enter billing & drop site address..." rows="3" x-model="address"></textarea>
+            </label>
+            <label>
+              Phone Link
+              <input type="tel" placeholder="+91 xxxxx xxxxx" x-model="phone" />
+            </label>
+            <div class="stack-actions">
+              <button class="btn btn-ghost" @click="activeStep = 1">Back</button>
+              <button class="btn btn-primary" @click="activeStep = 3" :disabled="!firstName || !lastName || !address || !phone || !email || emailInvalid || !pinValid">Verify & Advance</button>
+            </div>
+          </div>
+          
+          <aside class="panel" style="align-self: start;">
+            <h3>Allocation Summary</h3>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0;">
+              <span class="muted">Total Cart Value</span>
+              <strong x-text="`₹${(getCartTotal() / 100).toLocaleString('en-IN')}`"></strong>
+            </div>
+          </aside>
+        </div>
+
+        <!-- STEP 3: ROUTING -->
+        <div class="checkout-grid" x-show="activeStep === 3">
+          <div class="panel" style="display: grid; gap: 1.25rem;">
+            <h3>Select Logistics Speed</h3>
+            <div style="display: grid; gap: 1rem;">
+              <label class="card" style="padding: 1rem; cursor: pointer; display: flex; flex-direction: row; gap: 1rem; align-items: center;">
+                <input type="radio" name="speed" checked />
+                <div>
+                  <strong>Complimentary Cyber Drop</strong>
+                  <p class="muted" style="font-size: 12px;">ETA: 3-5 cycles. Complies with local delivery networks.</p>
+                </div>
+              </label>
+            </div>
+            <div class="stack-actions">
+              <button class="btn btn-ghost" @click="activeStep = 2">Back</button>
+              <button class="btn btn-primary" @click="activeStep = 4">Advance to Payment Node</button>
+            </div>
+          </div>
+          <aside class="panel" style="align-self: start;">
+            <h3>Allocation Summary</h3>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0;">
+              <span class="muted">Total Cart Value</span>
+              <strong x-text="`₹${(getCartTotal() / 100).toLocaleString('en-IN')}`"></strong>
+            </div>
+          </aside>
+        </div>
+
+        <!-- STEP 4: PAYMENT -->
+        <div class="checkout-grid" x-show="activeStep === 4">
+          <div class="panel" style="display: grid; gap: 1.25rem;">
+            <h3>Select Payment Gateway Protocol</h3>
+            <label>
+              Secure Virtual Payment Address (VPA)
+              <input type="text" placeholder="pilot@pay-gateway" x-model="upiId" />
+              <span class="field-help">Simulated payment endpoint handles instant background checkout validations.</span>
+            </label>
+            <div class="stack-actions">
+              <button class="btn btn-ghost" @click="activeStep = 3">Back</button>
+              <button class="btn btn-primary" @click="triggerExpressCheckout()" :disabled="isAuthorizing">
+                <span x-text="isAuthorizing ? 'Securing Transaction...' : `Authorize Payment Node (₹${(getCartTotal() / 100).toLocaleString('en-IN')})`"></span>
+              </button>
+            </div>
+          </div>
+          <aside class="panel" style="align-self: start;">
+            <h3>Allocation Summary</h3>
+            <div style="display: flex; justify-content: space-between; padding: 1rem 0;">
+              <span class="muted">Total Cart Value</span>
+              <strong x-text="`₹${(getCartTotal() / 100).toLocaleString('en-IN')}`"></strong>
+            </div>
+          </aside>
+        </div>
+
+        <!-- STEP 5: CONFIRMATION -->
+        <div class="order-confirm" x-show="activeStep === 5">
+          <div class="panel" style="display: grid; gap: 1.25rem;">
+            <div class="inline-note">
+              <h3>✓ Allocation Secured: Order Intent Registered</h3>
+              <p style="font-size: 13px; marginTop: 4px;">High-traffic limited drop availability verified. Transaction validated atomically.</p>
+            </div>
+            <div style="display: grid; gap: 0.5rem; padding: 1rem; background: rgba(255,255,255,.02); border-radius: 12px; border: 1px solid var(--divider);">
+              <p><strong>Order ID Code:</strong> <span x-text="securedOrder.orderId"></span></p>
+              <p><strong>Pilot Destination:</strong> <span x-text="securedOrder.shippingName"></span></p>
+              <p><strong>Fulfillment Address:</strong> <span x-text="securedOrder.shippingAddress"></span></p>
+              <p><strong>Quantity Allocated:</strong> <span x-text="securedOrder.qty"></span> unit(s)</p>
+            </div>
+            <button class="btn btn-primary" @click="restartSession()">Load New Allocation Session</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- 💬 HUD SUPPORT CHATBOT -->
+  <div class="cyber-bot-container" id="chatbot">
+    <button class="bot-trigger" aria-label="Open support construct" @click="botOpen = !botOpen">
+      <span class="pulse-indicator"></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px;">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+    </button>
+    
+    <div class="bot-window card" :class="botOpen ? 'open' : ''" :aria-hidden="!botOpen">
+      <div class="bot-header">
+        <div class="bot-identity">
+          <div class="bot-avatar"></div>
+          <div>
+            <h4>HEX-AI Core</h4>
+            <span class="faint" style="font-size: 10px;">Support Protocol Active</span>
+          </div>
+        </div>
+        <button class="bot-close" @click="botOpen = false">×</button>
+      </div>
+      
+      <div class="bot-messages" id="botMessagesContainer">
+        <template x-for="msg in botMessages">
+          <div class="msg" :class="msg.role" x-text="msg.text"></div>
+        </template>
+        <div class="msg system" x-show="isBotTyping" style="opacity: 0.6;">HEX-AI Core: Synthesizing parameters...</div>
+      </div>
+      
+      <div class="bot-footer">
+        <input type="text" placeholder="Ask about thermal retention, custom builds..." x-model="botInput" @keydown.enter="sendBotMessage()" />
+        <button class="btn btn-primary" type="button" @click="sendBotMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3 class="brand-name" style="color: var(--cyan)">NEONHEX LABS</h3>
+        <p class="muted" style="font-size: 13px; margin-top: 0.5rem;">Futuristic double-wall carry designed for high-thermal retention, after-dark visibility, and collectible styling.</p>
+        <p class="faint" style="font-size: 0.75rem; margin-top: 0.85rem; color: var(--text-muted, #8a8d9b);">Copyright &copy; 2026 Kaustobh Bhattacharya</p>
+      </div>
+      <div>
+        <h3>Fulfillment Coordinates</h3>
+        <a href="#shop">Drop Shop</a>
+        <a href="#build">Custom Forge</a>
+        <a href="#technology">Technical Blueprint</a>
+      </div>
+      <div>
+        <h3>Support Network</h3>
+        <a href="#chatbot" @click="botOpen = true">HEX-AI Assistant</a>
+        <a href="#checkout">Checkout Stack</a>
+      </div>
+      <div>
+        <h3>Security Ledgers</h3>
+        <a href="#security">Secure Gateway</a>
+        <a href="#warranty">Double Wall Guarantee</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Standalone Script Engine -->
+  <script>
+    function neonhexStore() {
+      return {
+        // Theme
+        theme: 'dark',
+        toggleTheme() {
+          this.theme = this.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', this.theme);
+        },
+
+        // Intro
+        introDismissed: false,
+        isEntering: false,
+        loaderPercent: 0,
+        init() {
+          let interval = setInterval(() => {
+            if (this.loaderPercent >= 100) {
+              clearInterval(interval);
+              return;
+            }
+            this.loaderPercent += 1;
+          }, 15);
+        },
+        enterTerminal() {
+          this.isEntering = true;
+          setTimeout(() => {
+            this.introDismissed = true;
+          }, 1000);
+        },
+
+        // Catalog & Filters
+        searchQuery: '',
+        selectedColors: ['Magenta'],
+        selectedVolumes: ['750 ml'],
+        sortBy: 'Popularity',
+        masterProducts: [
+          { id: 1, name: "Magenta Core 750", description: "Matte black shell with high-energy magenta panels.", basePricePaise: 349900, volume: "750 ml", color: "Magenta", rating: 4.9, reviews: 842, limitedDrop: true },
+          { id: 2, name: "Cyan Drift 600", description: "Cool-glow panel set with compact daily-carry volume.", basePricePaise: 319900, volume: "600 ml", color: "Cyan", rating: 4.8, reviews: 1123, bestseller: true },
+          { id: 3, name: "Ultraviolet Forge 900", description: "Larger format for long sessions, travel, and night shifts.", basePricePaise: 379900, volume: "900 ml", color: "Violet", rating: 4.7, reviews: 515, new: true }
+        ],
+        toggleColorFilter(c) {
+          if (this.selectedColors.includes(c)) {
+            this.selectedColors = this.selectedColors.filter(x => x !== c);
+          } else {
+            this.selectedColors.push(c);
+          }
+        },
+        toggleVolumeFilter(v) {
+          if (this.selectedVolumes.includes(v)) {
+            this.selectedVolumes = this.selectedVolumes.filter(x => x !== v);
+          } else {
+            this.selectedVolumes.push(v);
+          }
+        },
+        resetFilters() {
+          this.selectedColors = ['Magenta', 'Cyan', 'Violet'];
+          this.selectedVolumes = ['600 ml', '750 ml', '900 ml'];
+          this.searchQuery = '';
+        },
+        computedFilteredProducts() {
+          return this.masterProducts.filter(p => {
+            if (this.searchQuery && !p.name.toLowerCase().includes(this.searchQuery.toLowerCase())) return false;
+            if (this.selectedColors.length > 0 && !this.selectedColors.includes(p.color)) return false;
+            if (this.selectedVolumes.length > 0 && !this.selectedVolumes.includes(p.volume)) return false;
+            return true;
+          });
+        },
+
+        // Configurator
+        configShell: 'Stealth Black',
+        configGlow: 'Neon Magenta',
+        configMonogram: '',
+        configStrap: false,
+        configStrawLid: false,
+        configCoaster: false,
+        validateMonogram(e) {
+          this.configMonogram = e.target.value.replace(/[^a-zA-Z0-9]/g, '').slice(0, 12);
+        },
+        getConfigTotal() {
+          let base = 349900;
+          if (this.configStrap) base += 29900;
+          if (this.configStrawLid) base += 24900;
+          if (this.configCoaster) base += 39900;
+          if (this.configMonogram) base += 19900; // Laser surcharge
+          return base;
+        },
+        saveCustomConfig() {
+          const item = {
+            id: `NHX-CUSTOM-${Date.now()}`,
+            name: `Custom Build (${this.configShell} + ${this.configGlow})`,
+            sku: `NHX-CUSTOM-${this.configGlow.slice(0,3).toUpperCase()}`,
+            pricePaise: this.getConfigTotal(),
+            quantity: 1,
+            config: {
+              shellFinish: this.configShell,
+              glowColor: this.configGlow,
+              monogram: this.configMonogram,
+              hasStrap: this.configStrap,
+              hasStrawLid: this.configStrawLid,
+              hasCoaster: this.configCoaster
+            }
+          };
+          this.cart.push(item);
+          alert('Custom configuration secured to cart array.');
+          this.configMonogram = '';
+          this.configStrap = false;
+          this.configStrawLid = false;
+          this.configCoaster = false;
+        },
+
+        // Cart
+        cart: [
+          { id: "MC750-ST-MC-FL-KB01", name: "Magenta Core 750 (Custom Build)", sku: "NHX-MAG-750-FL", pricePaise: 419700, quantity: 1, config: { monogram: 'KB-01' } }
+        ],
+        getCartItemCount() {
+          return this.cart.reduce((s, i) => s + i.quantity, 0);
+        },
+        getCartSubtotal() {
+          return this.cart.reduce((s, i) => s + (i.pricePaise * i.quantity), 0);
+        },
+        getCartTotal() {
+          const sub = this.getCartSubtotal();
+          return sub >= 299900 || sub === 0 ? sub : sub + 15000;
+        },
+        cleanCart() {
+          this.cart = this.cart.filter(x => x.quantity > 0);
+        },
+        quickAdd(prod) {
+          const signature = `NHX-BASE-${prod.id}-${Date.now()}`;
+          this.cart.push({
+            id: signature,
+            name: prod.name,
+            sku: `NHX-BASE-${prod.color.toUpperCase()}`,
+            pricePaise: prod.basePricePaise,
+            quantity: 1,
+            config: { monogram: '' }
+          });
+          alert(`${prod.name} secured to cart.`);
+        },
+
+        // Checkout
+        activeStep: 1,
+        firstName: '',
+        lastName: '',
+        email: '',
+        emailInvalid: false,
+        pinCode: '',
+        pinError: '',
+        pinValid: false,
+        address: '',
+        phone: '',
+        upiId: '',
+        isAuthorizing: false,
+        securedOrder: {},
+        validateEmail() {
+          this.emailInvalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.email);
+        },
+        validatePin() {
+          const pin = this.pinCode.replace(/\D/g, '').slice(0, 6);
+          this.pinCode = pin;
+          if (pin.length === 6) {
+            const num = parseInt(pin);
+            if (num >= 110000 && num <= 850000) {
+              this.pinValid = true;
+              this.pinError = '';
+            } else {
+              this.pinValid = false;
+              this.pinError = 'Logistics boundary mismatch: Selected pincode is outside express zones.';
+            }
+          } else {
+            this.pinValid = false;
+            this.pinError = pin.length > 0 ? 'Pincode requires exactly 6 numeric coordinates.' : '';
+          }
+        },
+        triggerExpressCheckout() {
+          this.isAuthorizing = true;
+          setTimeout(() => {
+            this.isAuthorizing = false;
+            this.securedOrder = {
+              orderId: `NHX-STANDALONE-${Math.floor(100000 + Math.random() * 900000)}`,
+              shippingName: `${this.firstName} ${this.lastName}`,
+              shippingAddress: `${this.address}, Pin: ${this.pinCode}`,
+              qty: this.getCartItemCount()
+            };
+            this.cart = [];
+            this.activeStep = 5;
+          }, 1500);
+        },
+        restartSession() {
+          this.activeStep = 1;
+          this.firstName = '';
+          this.lastName = '';
+          this.email = '';
+          this.pinCode = '';
+          this.address = '';
+          this.phone = '';
+        },
+
+        // Chatbot
+        botOpen: false,
+        botInput: '',
+        isBotTyping: false,
+        botMessages: [
+          { role: 'system', text: 'HEX-AI Core support link established. Active protocols. Ask about thermal core specs, limited custom colors, shipping limits, or monogram rule validations.' }
+        ],
+        sendBotMessage() {
+          const txt = this.botInput.trim();
+          if (!txt) return;
+          this.botMessages.push({ role: 'user', text: txt });
+          this.botInput = '';
+          this.isBotTyping = true;
+
+          setTimeout(() => {
+            this.isBotTyping = false;
+            const low = txt.toLowerCase();
+            let reply = "Fulfillment parameters verified. Query me on 'thermal capacity', 'engraving validations', or 'shipping profiles'.";
+            if (low.includes('cold') || low.includes('hot') || low.includes('thermal') || low.includes('temperature')) {
+              reply = "The vacuum-insulated double-wall core guarantees up to 18 hours of cold retention and 10 hours of heat stability via dual copper isolation walls.";
+            } else if (low.includes('shipping') || low.includes('delivery')) {
+              reply = "Complimentary shipping applies automatically to all orders exceeding ₹2,999. Dispatches leave logistics within 24 hours.";
+            } else if (low.includes('engrav') || low.includes('monogram')) {
+              reply = "Custom engraving monograms support up to 12 alphanumeric characters. The system filters out non-alphanumeric parameters and empty spacing in real-time. Laser surcharge: +₹199.";
+            }
+            this.botMessages.push({ role: 'system', text: reply });
+            const botCont = document.getElementById('botMessagesContainer');
+            if (botCont) {
+              setTimeout(() => botCont.scrollTop = botCont.scrollHeight, 50);
+            }
+          }, 800);
+        }
+      }
+    }
+
+    // ⚡ MAGNETIC CURSOR SCRIPT
+    document.addEventListener('mousemove', (e) => {
+      const magneticButtons = document.querySelectorAll('.btn-primary, .btn-secondary');
+      magneticButtons.forEach(btn => {
+        const rect = btn.getBoundingClientRect();
+        const btnX = rect.left + rect.width / 2;
+        const btnY = rect.top + rect.height / 2;
+        
+        const distanceX = e.clientX - btnX;
+        const distanceY = e.clientY - btnY;
+        const distance = Math.hypot(distanceX, distanceY);
+        
+        if (distance < 60) {
+          const pullX = (distanceX / distance) * 12;
+          const pullY = (distanceY / distance) * 12;
+          btn.style.transform = `translate(${pullX}px, ${pullY}px) scale(1.02)`;
+          btn.style.boxShadow = `0 12px 30px rgba(57, 213, 255, .25)`;
+        } else {
+          btn.style.transform = '';
+          btn.style.boxShadow = '';
+        }
+      });
+    });
+
+    // ⚡ EXPOSED VIEW MOUSE DRIFT
+    const explodedContainer = document.getElementById('explodedContainer');
+    if (explodedContainer) {
+      explodedContainer.addEventListener('mousemove', (e) => {
+        const rect = explodedContainer.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        
+        const tiltX = (y / (rect.height / 2)) * 12; 
+        const tiltY = -(x / (rect.width / 2)) * 12;
+        
+        const explodedView = document.getElementById('explodedView');
+        if (explodedView) {
+          explodedView.style.transform = `rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+        }
+      });
+
+      explodedContainer.addEventListener('mouseleave', () => {
+        const explodedView = document.getElementById('explodedView');
+        if (explodedView) {
+          explodedView.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
